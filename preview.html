@@ -1,0 +1,1677 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>VITALIS — Health & Wellness</title>
+<style>
+:root{
+  --bg:#f3f6f5;
+  --surface:#ffffff;
+  --surface2:#edf3ef;
+  --text:#182b24;
+  --muted:#77847e;
+  --border:#e2eae5;
+  --green:#21865f;
+  --accent:#c9f477;
+  --blue:#528bda;
+  --orange:#df9850;
+  --danger:#d65e66;
+  --shadow:0 8px 30px #17382908;
+}
+body.dark{
+  --bg:#101714;
+  --surface:#19231e;
+  --surface2:#24332b;
+  --text:#e8f1eb;
+  --muted:#94a79c;
+  --border:#2b3c33;
+  --green:#6cd8a4;
+  --shadow:0 8px 30px #0002;
+}
+*{box-sizing:border-box}
+body{
+  margin:0;
+  font-family:Inter,"Segoe UI",Arial,sans-serif;
+  background:var(--bg);
+  color:var(--text);
+  transition:background .25s,color .25s;
+}
+button,input,select{font:inherit}
+button{cursor:pointer}
+button,a,input,select{ -webkit-tap-highlight-color:transparent}
+button{transition:.2s}
+button:hover{filter:brightness(.96)}
+button:focus-visible,a:focus-visible{
+  outline:3px solid var(--green);
+  outline-offset:3px;
+}
+.sidebar{
+  position:fixed;
+  width:245px;
+  height:100dvh;
+  overflow:auto;
+  background:#102b21;
+  color:white;
+  padding:28px 18px;
+  display:flex;
+  flex-direction:column;
+  z-index:100;
+}
+.logo{
+  display:flex;
+  align-items:center;
+  gap:12px;
+  font-size:25px;
+  font-weight:900;
+  letter-spacing:3px;
+  padding:0 8px;
+}
+.logo-icon{
+  width:42px;
+  height:42px;
+  background:var(--accent);
+  color:#102b21;
+  border-radius:14px;
+  display:grid;
+  place-items:center;
+  font-size:27px;
+}
+.logo-sub{
+  font-size:9px;
+  letter-spacing:2px;
+  color:#8eae9e;
+  margin-top:5px;
+}
+.nav-label{
+  font-size:10px;
+  color:#779588;
+  letter-spacing:1.7px;
+  font-weight:700;
+  margin:40px 13px 12px;
+}
+.nav-btn{
+  display:flex;
+  align-items:center;
+  gap:13px;
+  width:100%;
+  color:#b2c7bb;
+  border:0;
+  background:none;
+  padding:14px 15px;
+  border-radius:11px;
+  text-align:left;
+  margin-bottom:5px;
+  font-size:13px;
+  font-weight:600;
+}
+.nav-btn:hover{background:#ffffff0d}
+.nav-btn.active{
+  color:var(--accent);
+  background:#294a38;
+}
+.nav-icon{
+  width:22px;
+  font-size:20px;
+  text-align:center;
+}
+.sidebar-bottom{
+  margin-top:auto;
+  background:#1e3c2e;
+  padding:18px;
+  border-radius:16px;
+}
+.sidebar-bottom p{
+  color:#aac0b4;
+  font-size:12px;
+  line-height:1.6;
+}
+.main{
+  margin-left:245px;
+  min-height:100vh;
+  padding:28px 35px 45px;
+}
+.topbar{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  margin-bottom:28px;
+  gap:15px;
+}
+.topbar h2{font-size:21px;margin:0 0 6px}
+.muted{color:var(--muted);font-size:13px}
+.actions{display:flex;align-items:center;gap:10px}
+.icon-btn{
+  background:var(--surface);
+  border:1px solid var(--border);
+  color:var(--text);
+  width:43px;height:43px;
+  border-radius:13px;
+  font-size:19px;
+}
+.avatar{
+  width:43px;height:43px;
+  border-radius:50%;
+  background:#d6eac8;
+  color:#254832;
+  display:grid;
+  place-items:center;
+  font-weight:800;
+}
+.hero{
+  background:linear-gradient(125deg,#123b2a,#20583e);
+  border-radius:25px;
+  color:white;
+  padding:35px;
+  position:relative;
+  overflow:hidden;
+  margin-bottom:24px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:25px;
+}
+.hero:after{
+  content:"";
+  width:320px;height:320px;
+  position:absolute;
+  right:-75px;top:-100px;
+  border:1px solid #ffffff15;
+  border-radius:50%;
+  box-shadow:0 0 0 35px #ffffff04,
+             0 0 0 70px #ffffff04;
+  pointer-events:none;
+}
+.hero-content{position:relative;z-index:1}
+.eyebrow{
+  letter-spacing:2px;
+  font-size:10px;
+  font-weight:800;
+  color:var(--green);
+  text-transform:uppercase;
+}
+.hero .eyebrow{color:var(--accent)}
+.hero h1{
+  font-size:clamp(28px,3vw,42px);
+  letter-spacing:-1.5px;
+  line-height:1.12;
+  max-width:550px;
+  margin:15px 0;
+}
+.hero p{
+  color:#bed2c6;
+  max-width:480px;
+  font-size:14px;
+  line-height:1.7;
+}
+.btn{
+  display:inline-flex;
+  justify-content:center;
+  align-items:center;
+  gap:8px;
+  border:0;
+  padding:12px 19px;
+  border-radius:11px;
+  font-weight:700;
+  font-size:13px;
+  background:var(--green);
+  color:white;
+}
+body.dark .btn{color:#102b21}
+.btn-lime{
+  background:var(--accent);
+  color:#163525!important;
+}
+.btn-secondary{
+  background:var(--surface2);
+  color:var(--text)!important;
+}
+.btn-danger{
+  background:#dc596512;
+  color:var(--danger)!important;
+}
+.hero-art{
+  width:190px;
+  flex-shrink:0;
+  z-index:1;
+}
+.section-title{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:15px;
+  margin:25px 0 15px;
+}
+.section-title h2{
+  font-size:19px;
+  margin:0 0 4px;
+  letter-spacing:-.5px;
+}
+.grid{display:grid;gap:17px}
+.grid-4{grid-template-columns:repeat(4,minmax(0,1fr))}
+.grid-3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.grid-2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.chart-grid{grid-template-columns:minmax(0,1.65fr) minmax(0,1fr)}
+.card{
+  background:var(--surface);
+  border:1px solid var(--border);
+  border-radius:19px;
+  padding:21px;
+  box-shadow:var(--shadow);
+  min-width:0;
+}
+.metric{transition:transform .2s}
+.metric:hover{transform:translateY(-3px)}
+.metric-top{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+}
+.metric-icon{
+  width:43px;height:43px;
+  border-radius:13px;
+  background:var(--surface2);
+  display:grid;
+  place-items:center;
+  font-size:21px;
+}
+.metric-label{
+  font-size:12px;
+  color:var(--muted);
+  font-weight:600;
+  margin-top:15px;
+}
+.metric-value{
+  font-size:31px;
+  font-weight:800;
+  letter-spacing:-1.5px;
+  margin:7px 0;
+}
+.metric-value small{
+  font-size:12px;
+  color:var(--muted);
+  letter-spacing:0;
+}
+.card h3{margin:0 0 7px;font-size:16px}
+.progress{
+  height:8px;
+  background:var(--surface2);
+  border-radius:10px;
+  overflow:hidden;
+}
+.progress div{
+  height:100%;
+  background:var(--green);
+  border-radius:10px;
+  transition:width .5s;
+}
+.ring{
+  width:155px;height:155px;
+  border-radius:50%;
+  margin:23px auto;
+  background:conic-gradient(
+    var(--green) var(--progress,0%),
+    var(--surface2) 0
+  );
+  display:grid;
+  place-items:center;
+}
+.ring-inner{
+  width:132px;height:132px;
+  border-radius:50%;
+  background:var(--surface);
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+}
+.ring-inner strong{font-size:27px}
+.ring-inner span{font-size:11px;color:var(--muted)}
+.water-actions{
+  display:flex;
+  justify-content:center;
+  gap:7px;
+  flex-wrap:wrap;
+}
+.center{text-align:center}
+.chart{
+  min-height:220px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+}
+.chart svg{width:100%;height:auto;overflow:visible}
+.empty{
+  text-align:center;
+  color:var(--muted);
+  padding:35px 12px;
+  font-size:13px;
+  line-height:1.7;
+}
+.page{display:none}
+.page.active{
+  display:block;
+  animation:appear .3s ease;
+}
+@keyframes appear{
+  from{opacity:0;transform:translateY(7px)}
+  to{opacity:1;transform:translateY(0)}
+}
+.page-heading{margin-bottom:25px}
+.page-heading h1{
+  margin:10px 0;
+  font-size:33px;
+  letter-spacing:-1px;
+}
+.form-grid{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:15px;
+}
+label{
+  display:block;
+  font-size:12px;
+  font-weight:700;
+  margin:0 0 8px;
+}
+input,select{
+  width:100%;
+  padding:12px;
+  border:1px solid var(--border);
+  border-radius:10px;
+  background:var(--bg);
+  color:var(--text);
+  outline:none;
+}
+input:focus,select:focus{border-color:var(--green)}
+input[type=checkbox]{width:auto}
+.field{margin-bottom:15px}
+.span-2{grid-column:span 2}
+.form-actions{margin-top:18px}
+.table-wrap{overflow:auto}
+table{
+  width:100%;
+  border-collapse:collapse;
+  white-space:nowrap;
+  font-size:13px;
+}
+th{
+  font-size:11px;
+  text-align:left;
+  color:var(--muted);
+  text-transform:uppercase;
+  letter-spacing:.5px;
+}
+th,td{
+  padding:14px 10px;
+  border-bottom:1px solid var(--border);
+}
+.recipe{
+  overflow:hidden;
+  padding:0;
+}
+.recipe-visual{
+  height:135px;
+  display:grid;
+  place-items:center;
+  font-size:65px;
+  background:linear-gradient(135deg,#dcecc8,#eff6e8);
+}
+.recipe-body{padding:20px}
+.recipe-body p{
+  font-size:13px;
+  color:var(--muted);
+  line-height:1.65;
+}
+.tag{
+  display:inline-block;
+  font-size:10px;
+  font-weight:700;
+  color:var(--green);
+  background:var(--surface2);
+  border-radius:20px;
+  padding:6px 10px;
+}
+.macro-row{margin:17px 0}
+.macro-top{
+  display:flex;
+  justify-content:space-between;
+  font-size:12px;
+  margin-bottom:8px;
+}
+.day-tabs{
+  display:flex;
+  gap:7px;
+  flex-wrap:wrap;
+  margin:20px 0;
+}
+.day-tab{
+  background:var(--surface2);
+  color:var(--text);
+  padding:10px 15px;
+  border:0;
+  border-radius:10px;
+}
+.day-tab.active{
+  background:var(--green);
+  color:var(--surface);
+}
+.meal{
+  padding:16px;
+  background:var(--bg);
+  border-radius:13px;
+}
+.meal strong{font-size:12px;color:var(--green)}
+.meal p{font-size:13px;line-height:1.5}
+.result{
+  padding:20px;
+  background:var(--surface2);
+  border-radius:14px;
+  margin-top:20px;
+}
+.result strong{font-size:30px}
+.notice{
+  color:var(--muted);
+  font-size:12px;
+  line-height:1.7;
+  margin-top:18px;
+}
+.habit{
+  display:flex;
+  align-items:center;
+  gap:12px;
+  padding:15px 0;
+  border-bottom:1px solid var(--border);
+}
+.habit label{
+  flex:1;
+  margin:0;
+  font-size:13px;
+}
+.habit input{
+  width:19px;height:19px;
+  accent-color:var(--green);
+}
+.toast{
+  position:fixed;
+  bottom:25px;right:25px;
+  background:#173d2b;
+  color:white;
+  padding:15px 23px;
+  border-radius:13px;
+  z-index:500;
+  font-size:13px;
+  box-shadow:0 10px 30px #0003;
+}
+.mobile-menu{display:none}
+footer{
+  font-size:11px;
+  color:var(--muted);
+  text-align:center;
+  line-height:1.8;
+  margin-top:35px;
+}
+@media(max-width:1150px){
+  .grid-4{grid-template-columns:repeat(2,1fr)}
+  .grid-3{grid-template-columns:repeat(2,1fr)}
+  .hero-art{width:140px}
+  .main{padding:24px}
+}
+@media(max-width:850px){
+  .sidebar{transform:translateX(-100%);transition:.25s}
+  .sidebar.open{transform:translateX(0)}
+  .main{margin-left:0;padding:20px}
+  .mobile-menu{display:inline-block}
+  .chart-grid{grid-template-columns:1fr}
+}
+@media(max-width:550px){
+  .main{padding:14px}
+  .hero{padding:24px}
+  .hero-art{display:none}
+  .grid{gap:10px}
+  .grid-2,.grid-3{grid-template-columns:1fr}
+  .card{padding:15px}
+  .recipe{padding:0}
+  .metric-value{font-size:25px}
+  .topbar h2{font-size:17px}
+  .topbar .muted{font-size:10px}
+  .form-grid{grid-template-columns:1fr}
+  .span-2{grid-column:span 1}
+  .avatar{display:none}
+  .page-heading h1{font-size:27px}
+}
+</style>
+</head>
+<body>
+
+<aside class="sidebar" id="sidebar">
+  <div class="logo">
+    <div class="logo-icon">✳</div>
+    <div>VITALIS<div class="logo-sub">HEALTH & WELLNESS</div></div>
+  </div>
+
+  <div class="nav-label">РАБОЧЕЕ ПРОСТРАНСТВО</div>
+
+  <button class="nav-btn active" data-page="dashboard">
+    <span class="nav-icon">▦</span>Главная
+  </button>
+  <button class="nav-btn" data-page="health">
+    <span class="nav-icon">♡</span>Дневник здоровья
+  </button>
+  <button class="nav-btn" data-page="nutrition">
+    <span class="nav-icon">◉</span>Моё питание
+  </button>
+  <button class="nav-btn" data-page="diets">
+    <span class="nav-icon">▤</span>Диеты и рецепты
+  </button>
+  <button class="nav-btn" data-page="calculator">
+    <span class="nav-icon">⊞</span>Калькуляторы
+  </button>
+  <button class="nav-btn" data-page="habits">
+    <span class="nav-icon">☑</span>Мои привычки
+  </button>
+
+  <div class="nav-label">АККАУНТ</div>
+
+  <button class="nav-btn" data-page="settings">
+    <span class="nav-icon">⚙</span>Настройки
+  </button>
+
+  <div class="sidebar-bottom">
+    <span style="color:#c9f477;font-size:11px;font-weight:800">
+      VITALIS WELLNESS
+    </span>
+    <h4 style="margin:12px 0 5px">Инвестируй в себя</h4>
+    <p>Маленькие полезные привычки создают большие перемены.</p>
+    <button class="btn btn-lime" onclick="navigate('habits')">
+      Мои цели →
+    </button>
+  </div>
+</aside>
+
+<main class="main">
+  <header class="topbar">
+    <div style="display:flex;gap:12px;align-items:center">
+      <button class="icon-btn mobile-menu"
+        aria-label="Меню"
+        onclick="document.getElementById('sidebar').classList.toggle('open')">
+        ☰
+      </button>
+      <div>
+        <h2 id="greeting">Добро пожаловать!</h2>
+        <div class="muted" id="todayLabel"></div>
+      </div>
+    </div>
+    <div class="actions">
+      <button class="icon-btn" onclick="toggleTheme()" aria-label="Сменить тему">◐</button>
+      <div class="avatar" id="avatar">V</div>
+    </div>
+  </header>
+
+  <!-- ГЛАВНАЯ -->
+  <section id="dashboard" class="page active">
+    <div class="hero">
+      <div class="hero-content">
+        <div class="eyebrow">ТВОЁ ЗДОРОВЬЕ. ТВОЙ ПРОГРЕСС.</div>
+        <h1>Лучшая версия себя начинается сегодня.</h1>
+        <p>Отслеживай своё самочувствие, контролируй питание
+          и формируй здоровые привычки вместе с Vitalis.</p>
+        <button class="btn btn-lime" onclick="navigate('health')">
+          Добавить показатели →
+        </button>
+      </div>
+
+      <svg class="hero-art" viewBox="0 0 200 200" fill="none">
+        <circle cx="100" cy="100" r="87" stroke="#ffffff20"/>
+        <circle cx="100" cy="100" r="73" stroke="#c9f477" stroke-width="1" stroke-dasharray="4 8"/>
+        <circle cx="100" cy="100" r="58" fill="#ffffff09"/>
+        <path d="M100 139L56 96C30 66 77 39 100 70C123 39 170 66 144 96Z"
+          fill="#c9f477"/>
+        <path d="M42 97H76L86 78L100 116L113 88L123 97H158"
+          stroke="#174331" stroke-width="5"
+          stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+    </div>
+
+    <div class="section-title">
+      <div>
+        <h2>Обзор здоровья</h2>
+        <div class="muted">Последние сохранённые показатели</div>
+      </div>
+      <button class="btn btn-secondary" onclick="navigate('health')">
+        Подробнее →
+      </button>
+    </div>
+
+    <div class="grid grid-4" id="metrics"></div>
+
+    <div class="section-title">
+      <div><h2>Твоя активность</h2>
+      <div class="muted">Анализ данных и ежедневных привычек</div></div>
+    </div>
+
+    <div class="grid chart-grid">
+      <div class="card">
+        <h3>Динамика веса</h3>
+        <div class="muted">Последние 14 измерений</div>
+        <div class="chart" id="weightChart"></div>
+      </div>
+      <div class="card center">
+        <h3>Водный баланс</h3>
+        <div class="muted">Выпито сегодня</div>
+        <div class="ring" id="waterRing">
+          <div class="ring-inner">
+            <strong id="waterAmount">0</strong>
+            <span id="waterGoalLabel">из 2000 мл</span>
+          </div>
+        </div>
+        <div class="water-actions">
+          <button class="btn btn-secondary" onclick="addWater(150)">+150 мл</button>
+          <button class="btn btn-secondary" onclick="addWater(250)">+250 мл</button>
+          <button class="btn btn-secondary" onclick="addWater(500)">+500 мл</button>
+          <button class="btn btn-danger" onclick="addWater(-250)">−250</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="section-title">
+      <h2>Сегодняшние цели</h2>
+    </div>
+    <div class="grid grid-3" id="dailyGoals"></div>
+  </section>
+
+  <!-- ДНЕВНИК ЗДОРОВЬЯ -->
+  <section id="health" class="page">
+    <div class="page-heading">
+      <div class="eyebrow">HEALTH MONITORING</div>
+      <h1>Дневник здоровья</h1>
+      <div class="muted">Сохраняй измерения и отслеживай изменения.</div>
+    </div>
+
+    <div class="grid grid-2">
+      <div class="card">
+        <h3>Новая запись</h3>
+        <form id="healthForm" style="margin-top:20px">
+          <div class="form-grid">
+            <div class="span-2">
+              <label>Дата</label>
+              <input type="date" name="date" id="healthDate" required>
+            </div>
+            <div>
+              <label>Вес, кг</label>
+              <input name="weight" type="number"
+                min="20" max="400" step="0.1" placeholder="70">
+            </div>
+            <div>
+              <label>Рост, см</label>
+              <input name="height" type="number"
+                min="80" max="250" step="0.1" placeholder="175">
+            </div>
+            <div>
+              <label>Пульс, уд/мин</label>
+              <input name="pulse" type="number"
+                min="20" max="250" placeholder="72">
+            </div>
+            <div>
+              <label>Сон, часов</label>
+              <input name="sleep" type="number"
+                min="0" max="24" step="0.5" placeholder="8">
+            </div>
+            <div>
+              <label>Верхнее давление</label>
+              <input name="sys" type="number"
+                min="40" max="300" placeholder="120">
+            </div>
+            <div>
+              <label>Нижнее давление</label>
+              <input name="dia" type="number"
+                min="20" max="200" placeholder="80">
+            </div>
+            <div>
+              <label>Количество шагов</label>
+              <input name="steps" type="number"
+                min="0" max="200000" placeholder="8000">
+            </div>
+            <div>
+              <label>Самочувствие</label>
+              <select name="mood">
+                <option value="">Не указано</option>
+                <option>Отличное</option>
+                <option>Хорошее</option>
+                <option>Обычное</option>
+                <option>Плохое</option>
+              </select>
+            </div>
+          </div>
+          <button class="btn form-actions" type="submit">
+            Сохранить показатели
+          </button>
+        </form>
+      </div>
+      <div class="card">
+        <h3>Последние измерения</h3>
+        <div id="latestHealth"></div>
+      </div>
+    </div>
+
+    <div class="section-title"><h2>История измерений</h2></div>
+    <div class="card table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Дата</th><th>Вес</th><th>Пульс</th>
+            <th>Давление</th><th>Сон</th><th>Шаги</th><th></th>
+          </tr>
+        </thead>
+        <tbody id="healthHistory"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- ПИТАНИЕ -->
+  <section id="nutrition" class="page">
+    <div class="page-heading">
+      <div class="eyebrow">NUTRITION TRACKER</div>
+      <h1>Моё питание</h1>
+      <div class="muted">Дневник калорий и пищевой ценности.</div>
+    </div>
+
+    <div class="grid grid-2">
+      <div class="card">
+        <h3>Калории за сегодня</h3>
+        <div class="ring" id="calorieRing">
+          <div class="ring-inner">
+            <strong id="caloriesTotal">0</strong>
+            <span id="calorieGoalLabel">ккал</span>
+          </div>
+        </div>
+        <div id="macros"></div>
+      </div>
+
+      <div class="card">
+        <h3>Добавить продукт</h3>
+        <form id="foodForm" style="margin-top:20px">
+          <div class="field">
+            <label>Название блюда или продукта</label>
+            <input name="name" maxlength="100"
+              placeholder="Например, овсяная каша" required>
+          </div>
+          <div class="field">
+            <label>Приём пищи</label>
+            <select name="meal">
+              <option>Завтрак</option><option>Обед</option>
+              <option>Ужин</option><option>Перекус</option>
+            </select>
+          </div>
+          <div class="form-grid">
+            <div>
+              <label>Калории, ккал</label>
+              <input name="calories" type="number"
+                min="0" max="10000" required>
+            </div>
+            <div>
+              <label>Белки, г</label>
+              <input name="protein" type="number"
+                min="0" max="1000" step=".1" value="0">
+            </div>
+            <div>
+              <label>Жиры, г</label>
+              <input name="fat" type="number"
+                min="0" max="1000" step=".1" value="0">
+            </div>
+            <div>
+              <label>Углеводы, г</label>
+              <input name="carbs" type="number"
+                min="0" max="1000" step=".1" value="0">
+            </div>
+          </div>
+          <button class="btn form-actions" type="submit">
+            Добавить в дневник
+          </button>
+        </form>
+      </div>
+    </div>
+
+    <div class="section-title"><h2>Дневник питания за сегодня</h2></div>
+    <div class="card table-wrap">
+      <table>
+        <thead>
+          <tr><th>Продукт</th><th>Приём пищи</th>
+          <th>Ккал</th><th>Белки</th><th>Жиры</th>
+          <th>Углеводы</th><th></th></tr>
+        </thead>
+        <tbody id="foodHistory"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- ДИЕТЫ -->
+  <section id="diets" class="page">
+    <div class="page-heading">
+      <div class="eyebrow">SMART MEAL PLANNING</div>
+      <h1>Диеты и рецепты</h1>
+      <div class="muted">Разнообразное питание для разных целей.</div>
+    </div>
+
+    <div class="grid grid-3">
+      <div class="card recipe">
+        <div class="recipe-visual">🥗</div>
+        <div class="recipe-body">
+          <span class="tag">БАЛАНС</span>
+          <h3 style="margin-top:12px">Сбалансированный рацион</h3>
+          <p>Разнообразные крупы, овощи, фрукты,
+            рыба, мясо и источники полезных жиров.</p>
+          <button class="btn btn-secondary"
+            onclick="selectDiet('balance')">Посмотреть меню →</button>
+        </div>
+      </div>
+
+      <div class="card recipe">
+        <div class="recipe-visual" style="background:#f1dfc4">🍚</div>
+        <div class="recipe-body">
+          <span class="tag">НАБОР МАССЫ</span>
+          <h3 style="margin-top:12px">Питательный рацион</h3>
+          <p>Сытные блюда, регулярное питание,
+            достаточное количество белков и энергии.</p>
+          <button class="btn btn-secondary"
+            onclick="selectDiet('gain')">Посмотреть меню →</button>
+        </div>
+      </div>
+
+      <div class="card recipe">
+        <div class="recipe-visual" style="background:#d5e8d6">🥑</div>
+        <div class="recipe-body">
+          <span class="tag">КОНТРОЛЬ ВЕСА</span>
+          <h3 style="margin-top:12px">Лёгкий рацион</h3>
+          <p>Овощи, клетчатка и сбалансированные блюда
+            без голодания и жёстких ограничений.</p>
+          <button class="btn btn-secondary"
+            onclick="selectDiet('light')">Посмотреть меню →</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="section-title">
+      <div><h2 id="dietTitle">Сбалансированное меню</h2>
+      <div class="muted">Пример рациона на неделю</div></div>
+    </div>
+
+    <div class="card" id="menuCard">
+      <div class="day-tabs" id="dayTabs"></div>
+      <div class="grid grid-2" id="mealMenu"></div>
+    </div>
+
+    <div class="section-title"><h2>Популярные рецепты</h2></div>
+    <div class="grid grid-3" id="recipes"></div>
+
+    <p class="notice">
+      Меню носит ознакомительный характер. Размер порций
+      зависит от индивидуальных потребностей. При заболеваниях,
+      аллергиях и назначенной лечебной диете согласуй питание с врачом.
+    </p>
+  </section>
+
+  <!-- КАЛЬКУЛЯТОРЫ -->
+  <section id="calculator" class="page">
+    <div class="page-heading">
+      <div class="eyebrow">HEALTH CALCULATORS</div>
+      <h1>Калькуляторы здоровья</h1>
+      <div class="muted">Расчёт ориентировочных показателей для взрослых.</div>
+    </div>
+
+    <div class="grid grid-2">
+      <div class="card">
+        <h3>Индекс массы тела</h3>
+        <form id="bmiForm" style="margin-top:20px">
+          <div class="field">
+            <label>Вес, кг</label>
+            <input name="weight" type="number"
+              min="20" max="400" step=".1" required>
+          </div>
+          <div class="field">
+            <label>Рост, см</label>
+            <input name="height" type="number"
+              min="80" max="250" step=".1" required>
+          </div>
+          <button class="btn" type="submit">Рассчитать ИМТ</button>
+        </form>
+        <div class="result" id="bmiResult">
+          <div class="muted">Твой результат</div>
+          <strong>—</strong>
+        </div>
+        <p class="notice">ИМТ не является диагнозом и не учитывает
+          индивидуальный состав тела. Стандартные категории
+          предназначены для взрослых.</p>
+      </div>
+
+      <div class="card">
+        <h3>Суточная потребность в калориях</h3>
+        <form id="calorieForm" style="margin-top:20px">
+          <div class="form-grid">
+            <div>
+              <label>Возраст</label>
+              <input name="age" type="number"
+                min="18" max="100" required>
+            </div>
+            <div>
+              <label>Пол для расчёта</label>
+              <select name="sex">
+                <option value="5">Мужской</option>
+                <option value="-161">Женский</option>
+              </select>
+            </div>
+            <div>
+              <label>Вес, кг</label>
+              <input name="weight" type="number"
+                min="20" max="400" step=".1" required>
+            </div>
+            <div>
+              <label>Рост, см</label>
+              <input name="height" type="number"
+                min="80" max="250" step=".1" required>
+            </div>
+            <div class="span-2">
+              <label>Физическая активность</label>
+              <select name="activity">
+                <option value="1.2">Минимальная</option>
+                <option value="1.375">Лёгкая</option>
+                <option value="1.55">Средняя</option>
+                <option value="1.725">Высокая</option>
+                <option value="1.9">Очень высокая</option>
+              </select>
+            </div>
+          </div>
+          <button class="btn form-actions" type="submit">
+            Рассчитать калории
+          </button>
+        </form>
+        <div class="result" id="calorieResult">
+          <div class="muted">Ориентировочная потребность</div>
+          <strong>—</strong>
+        </div>
+        <p class="notice">Используется формула Миффлина — Сан Жеора.
+          Результат приблизительный, не лечебное назначение.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ПРИВЫЧКИ -->
+  <section id="habits" class="page">
+    <div class="page-heading">
+      <div class="eyebrow">DAILY WELLNESS</div>
+      <h1>Мои полезные привычки</h1>
+      <div class="muted">Небольшие ежедневные достижения.</div>
+    </div>
+    <div class="grid grid-2">
+      <div class="card">
+        <h3>Чек-лист на сегодня</h3>
+        <div id="habitList"></div>
+      </div>
+      <div class="card center">
+        <h3>Прогресс за день</h3>
+        <div class="ring" id="habitRing">
+          <div class="ring-inner">
+            <strong id="habitPercent">0%</strong>
+            <span>Выполнено</span>
+          </div>
+        </div>
+        <div class="muted">Отмечай выполненные привычки.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- НАСТРОЙКИ -->
+  <section id="settings" class="page">
+    <div class="page-heading">
+      <div class="eyebrow">PERSONAL SETTINGS</div>
+      <h1>Настройки</h1>
+      <div class="muted">Персонализируй свой Vitalis.</div>
+    </div>
+    <div class="grid grid-2">
+      <div class="card">
+        <h3>Личный профиль и цели</h3>
+        <form id="settingsForm" style="margin-top:20px">
+          <div class="field">
+            <label>Имя</label>
+            <input name="name" maxlength="40" required>
+          </div>
+          <div class="field">
+            <label>Цель по воде, мл</label>
+            <input name="waterGoal" type="number"
+              min="200" max="6000" required>
+          </div>
+          <div class="field">
+            <label>Цель по шагам</label>
+            <input name="stepGoal" type="number"
+              min="100" max="50000" required>
+          </div>
+          <div class="field">
+            <label>Цель по сну, часов</label>
+            <input name="sleepGoal" type="number"
+              min="5" max="12" step=".5" required>
+          </div>
+          <div class="field">
+            <label>Ориентир калорий для взрослого</label>
+            <input name="calorieGoal" type="number"
+              min="1200" max="6000" required>
+          </div>
+          <button class="btn" type="submit">Сохранить настройки</button>
+        </form>
+      </div>
+
+      <div class="card">
+        <h3>Управление данными</h3>
+        <p class="notice">
+          Данные сохраняются локально в браузере.
+          Они не отправляются на сервер. Не используй
+          общий компьютер для хранения конфиденциальных данных.
+        </p>
+        <button class="btn" onclick="exportData()">Скачать мои данные</button>
+        <br><br>
+        <button class="btn btn-danger" onclick="resetData()">Удалить все данные</button>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    VITALIS © 2026 · Health & Wellness Platform<br>
+    Информационный инструмент самоконтроля.
+    Не заменяет профессиональную медицинскую помощь.
+  </footer>
+</main>
+
+<script>
+const $ = id => document.getElementById(id);
+
+function today(){
+  const d = new Date();
+  return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
+}
+
+const defaults = {
+  name:"Пользователь",
+  waterGoal:2000,
+  stepGoal:8000,
+  sleepGoal:8,
+  calorieGoal:2200,
+  theme:"light",
+  health:[],
+  food:[],
+  water:{},
+  habits:{}
+};
+
+let state;
+try{
+  state = {
+    ...structuredClone(defaults),
+    ...JSON.parse(localStorage.getItem("vitalis-v1") || "{}")
+  };
+}catch{
+  state = structuredClone(defaults);
+}
+
+function save(){
+  try{
+    localStorage.setItem("vitalis-v1",JSON.stringify(state));
+  }catch{
+    toast("Браузер не разрешил сохранить данные");
+  }
+}
+
+function esc(value){
+  return String(value ?? "").replace(/[&<>"']/g,c=>({
+    "&":"&amp;","<":"&lt;",">":"&gt;",
+    '"':"&quot;","'":"&#39;"
+  }[c]));
+}
+
+function uid(){
+  return Date.now().toString(36)+Math.random().toString(36).slice(2,9);
+}
+
+function toast(message){
+  document.querySelector(".toast")?.remove();
+  const el=document.createElement("div");
+  el.className="toast";
+  el.textContent=message;
+  document.body.appendChild(el);
+  setTimeout(()=>el.remove(),2500);
+}
+
+function navigate(page){
+  document.querySelectorAll(".page").forEach(el=>
+    el.classList.toggle("active",el.id===page)
+  );
+  document.querySelectorAll(".nav-btn").forEach(el=>
+    el.classList.toggle("active",el.dataset.page===page)
+  );
+  $("sidebar").classList.remove("open");
+  renderAll();
+  window.scrollTo({top:0,behavior:"smooth"});
+}
+
+document.querySelectorAll(".nav-btn").forEach(btn=>
+  btn.addEventListener("click",()=>navigate(btn.dataset.page))
+);
+
+function toggleTheme(){
+  state.theme=state.theme==="dark"?"light":"dark";
+  save();
+  renderAll();
+}
+
+function latest(){
+  return [...state.health].sort((a,b)=>b.date.localeCompare(a.date))[0] || {};
+}
+
+function todayHealth(){
+  return state.health.find(x=>x.date===today()) || {};
+}
+
+function display(v,suffix=""){
+  return v===undefined || v===null || v===""
+    ?"—":esc(v)+suffix;
+}
+
+function pct(value,goal){
+  return Math.min(100,Math.max(0,value/goal*100 || 0));
+}
+
+function renderDashboard(){
+  const last=latest();
+  const day=todayHealth();
+  const metrics=[
+    ["⚖","Вес",last.weight,"кг"],
+    ["♡","Пульс",last.pulse,"уд/мин"],
+    ["↗","Давление",
+      last.sys && last.dia?`${last.sys}/${last.dia}`:null,"мм рт. ст."],
+    ["☾","Продолжительность сна",last.sleep,"ч"]
+  ];
+
+  $("metrics").innerHTML=metrics.map(m=>`
+    <div class="card metric">
+      <div class="metric-top">
+        <div class="metric-icon">${m[0]}</div>
+        <span class="tag">Дневник</span>
+      </div>
+      <div class="metric-label">${m[1]}</div>
+      <div class="metric-value">
+        ${display(m[2])} <small>${m[3]}</small>
+      </div>
+      <div class="muted">${last.date || "Нет измерений"}</div>
+    </div>
+  `).join("");
+
+  const water=state.water[today()] || 0;
+  $("waterRing").style.setProperty("--progress",pct(water,state.waterGoal)+"%");
+  $("waterAmount").textContent=water;
+  $("waterGoalLabel").textContent=`из ${state.waterGoal} мл`;
+
+  const goals=[
+    ["Шаги",day.steps || 0,state.stepGoal,"шагов"],
+    ["Сон",day.sleep || 0,state.sleepGoal,"часов"],
+    ["Вода",water,state.waterGoal,"мл"]
+  ];
+
+  $("dailyGoals").innerHTML=goals.map(g=>`
+    <div class="card">
+      <h3>${g[0]}</h3>
+      <div class="metric-value">
+        ${g[1]} <small>/ ${g[2]} ${g[3]}</small>
+      </div>
+      <div class="progress">
+        <div style="width:${pct(g[1],g[2])}%"></div>
+      </div>
+      <p class="muted">${Math.round(pct(g[1],g[2]))}% от цели</p>
+    </div>
+  `).join("");
+
+  renderChart();
+}
+
+function renderChart(){
+  const records=state.health
+    .filter(x=>Number.isFinite(x.weight) && x.weight>0)
+    .sort((a,b)=>a.date.localeCompare(b.date))
+    .slice(-14);
+
+  if(!records.length){
+    $("weightChart").innerHTML=`
+      <div class="empty">
+        <div style="font-size:35px;margin-bottom:12px">↗</div>
+        Пока недостаточно данных.<br>
+        Добавь вес в дневник здоровья.
+      </div>`;
+    return;
+  }
+
+  const weights=records.map(r=>r.weight);
+  const min=Math.min(...weights)-1;
+  const max=Math.max(...weights)+1;
+  const W=640,H=235;
+
+  const pts=records.map((r,i)=>[
+    records.length===1?W/2:50+i*(W-85)/(records.length-1),
+    18+(max-r.weight)/(max-min)*170
+  ]);
+
+  const line=pts.map((p,i)=>
+    `${i===0?"M":"L"} ${p[0]} ${p[1]}`
+  ).join(" ");
+
+  let grid="";
+  for(let i=0;i<5;i++){
+    const y=18+i*42.5;
+    const val=max-i*(max-min)/4;
+    grid+=`<line x1="48" y1="${y}" x2="610" y2="${y}"
+      stroke="var(--border)" stroke-dasharray="4 5"/>
+      <text x="2" y="${y+4}" fill="var(--muted)"
+      font-size="11">${val.toFixed(1)}</text>`;
+  }
+
+  const labels=pts.map((p,i)=>{
+    if(i%Math.ceil(records.length/6)!==0 && i!==records.length-1)
+      return "";
+    return `<text x="${p[0]}" y="220" font-size="11"
+      text-anchor="middle" fill="var(--muted)">
+      ${esc(records[i].date.slice(5))}</text>`;
+  }).join("");
+
+  $("weightChart").innerHTML=`
+    <svg viewBox="0 0 ${W} ${H}" role="img" aria-label="График веса">
+      <defs>
+        <linearGradient id="chartGradient" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="var(--green)" stop-opacity=".25"/>
+          <stop offset="100%" stop-color="var(--green)" stop-opacity="0"/>
+        </linearGradient>
+      </defs>
+      ${grid}
+      <path d="${line} L ${pts.at(-1)[0]} 188 L ${pts[0][0]} 188 Z"
+        fill="url(#chartGradient)"/>
+      <path d="${line}" fill="none" stroke="var(--green)"
+        stroke-width="3" stroke-linejoin="round"/>
+      ${pts.map((p,i)=>`<circle cx="${p[0]}" cy="${p[1]}"
+        r="4.5" fill="var(--green)">
+        <title>${esc(records[i].date)}: ${weights[i]} кг</title>
+        </circle>`).join("")}
+      ${labels}
+    </svg>`;
+}
+
+function addWater(amount){
+  state.water[today()]=Math.max(0,(state.water[today()]||0)+amount);
+  save();
+  renderDashboard();
+}
+
+$("healthDate").value=today();
+
+$("healthForm").addEventListener("submit",e=>{
+  e.preventDefault();
+  const f=Object.fromEntries(new FormData(e.target));
+  if(f.date>today()){
+    toast("Дата измерения не может быть в будущем");
+    return;
+  }
+  if(Boolean(f.sys)!==Boolean(f.dia)){
+    toast("Укажи оба значения давления");
+    return;
+  }
+  if(f.sys && Number(f.sys)<=Number(f.dia)){
+    toast("Проверь значения давления");
+    return;
+  }
+
+  const old=state.health.find(x=>x.date===f.date);
+  const record={...(old||{}),id:old?.id||uid(),date:f.date};
+
+  for(const key of ["weight","height","pulse","sleep","sys","dia","steps"]){
+    if(f[key]!=="") record[key]=Number(f[key]);
+  }
+  if(f.mood) record.mood=f.mood;
+
+  if(!["weight","height","pulse","sleep","sys","steps","mood"]
+      .some(k=>record[k]!==undefined)){
+    toast("Укажи хотя бы один показатель");
+    return;
+  }
+
+  state.health=state.health.filter(x=>x.date!==f.date);
+  state.health.push(record);
+  save();
+  e.target.reset();
+  $("healthDate").value=today();
+  renderAll();
+  toast("Показатели сохранены");
+});
+
+function renderHealth(){
+  const r=latest();
+  const bmi=r.weight && r.height
+    ? (r.weight/Math.pow(r.height/100,2)).toFixed(1):"—";
+
+  const rows=[
+    ["Вес",display(r.weight," кг")],
+    ["Рост",display(r.height," см")],
+    ["ИМТ",bmi],
+    ["Пульс",display(r.pulse," уд/мин")],
+    ["Давление",r.sys&&r.dia?`${r.sys}/${r.dia}`:"—"],
+    ["Сон",display(r.sleep," ч")],
+    ["Шаги",display(r.steps)],
+    ["Самочувствие",display(r.mood)]
+  ];
+
+  $("latestHealth").innerHTML=rows.map(row=>`
+    <div style="display:flex;justify-content:space-between;
+      padding:15px 0;border-bottom:1px solid var(--border)">
+      <span class="muted">${row[0]}</span><strong>${row[1]}</strong>
+    </div>
+  `).join("");
+
+  $("healthHistory").innerHTML=[...state.health]
+    .sort((a,b)=>b.date.localeCompare(a.date)).map(x=>`
+      <tr>
+        <td>${esc(x.date)}</td>
+        <td>${display(x.weight," кг")}</td>
+        <td>${display(x.pulse)}</td>
+        <td>${x.sys&&x.dia?`${x.sys}/${x.dia}`:"—"}</td>
+        <td>${display(x.sleep," ч")}</td>
+        <td>${display(x.steps)}</td>
+        <td><button class="btn btn-danger"
+          onclick="deleteHealth('${x.id}')">Удалить</button></td>
+      </tr>
+    `).join("")||`<tr><td colspan="7" class="empty">Записей пока нет</td></tr>`;
+}
+
+function deleteHealth(id){
+  if(!confirm("Удалить измерение?"))return;
+  state.health=state.health.filter(x=>x.id!==id);
+  save();renderAll();
+}
+
+$("foodForm").addEventListener("submit",e=>{
+  e.preventDefault();
+  const f=Object.fromEntries(new FormData(e.target));
+  if(!f.name.trim())return;
+  state.food.push({
+    id:uid(),date:today(),name:f.name.trim(),meal:f.meal,
+    calories:Number(f.calories),
+    protein:Number(f.protein),
+    fat:Number(f.fat),
+    carbs:Number(f.carbs)
+  });
+  save();e.target.reset();renderAll();
+  toast("Продукт добавлен");
+});
+
+function renderNutrition(){
+  const items=state.food.filter(x=>x.date===today());
+  const sums={calories:0,protein:0,fat:0,carbs:0};
+  items.forEach(x=>Object.keys(sums).forEach(k=>sums[k]+=Number(x[k])||0));
+
+  $("caloriesTotal").textContent=Math.round(sums.calories);
+  $("calorieGoalLabel").textContent=`из ${state.calorieGoal} ккал`;
+  $("calorieRing").style.setProperty("--progress",
+    pct(sums.calories,state.calorieGoal)+"%");
+
+  const totalMacroEnergy=sums.protein*4+sums.fat*9+sums.carbs*4;
+
+  $("macros").innerHTML=[
+    ["Белки",sums.protein,4,"var(--green)"],
+    ["Жиры",sums.fat,9,"var(--orange)"],
+    ["Углеводы",sums.carbs,4,"var(--blue)"]
+  ].map(m=>`
+    <div class="macro-row">
+      <div class="macro-top">
+        <span>${m[0]}</span><strong>${m[1].toFixed(1)} г</strong>
+      </div>
+      <div class="progress">
+        <div style="background:${m[3]};
+        width:${pct(m[1]*m[2],totalMacroEnergy)}%"></div>
+      </div>
+    </div>
+  `).join("");
+
+  $("foodHistory").innerHTML=items.map(x=>`
+    <tr>
+      <td>${esc(x.name)}</td><td>${esc(x.meal)}</td>
+      <td>${x.calories}</td><td>${x.protein} г</td>
+      <td>${x.fat} г</td><td>${x.carbs} г</td>
+      <td><button class="btn btn-danger"
+      onclick="deleteFood('${x.id}')">Удалить</button></td>
+    </tr>
+  `).join("")||`<tr><td colspan="7" class="empty">
+    Добавь первый приём пищи</td></tr>`;
+}
+
+function deleteFood(id){
+  state.food=state.food.filter(x=>x.id!==id);
+  save();renderAll();
+}
+
+const menus=[
+  ["Овсянка с бананом и йогуртом","Курица с гречкой и салатом","Яблоко и орехи","Рыба с картофелем"],
+  ["Омлет и цельнозерновой хлеб","Индейка с рисом и овощами","Творог с ягодами","Чечевичный суп"],
+  ["Йогурт с овсянкой и фруктами","Говядина с булгуром","Кефир и банан","Курица с овощами"],
+  ["Творог и фрукт","Рыба с рисом и салатом","Йогурт и орехи","Омлет с овощами"],
+  ["Гречневая каша и яйцо","Паста с курицей и салатом","Яблоко и йогурт","Индейка с картофелем"],
+  ["Сырники с ягодами","Рис с фасолью и овощами","Банан и орехи","Рыба с киноа"],
+  ["Овсянка с яблоком","Куриный суп и хлеб","Творог с фруктами","Говядина с гречкой"]
+];
+
+let selectedDiet="balance";
+let selectedDay=0;
+
+function selectDiet(diet){
+  selectedDiet=diet;
+  selectedDay=0;
+  renderMenu();
+  $("menuCard").scrollIntoView({behavior:"smooth",block:"center"});
+}
+
+function selectDay(i){
+  selectedDay=i;
+  renderMenu();
+}
+
+function renderMenu(){
+  const titles={
+    balance:"Сбалансированное меню",
+    gain:"Меню для набора массы",
+    light:"Меню для контроля веса"
+  };
+
+  $("dietTitle").textContent=titles[selectedDiet];
+
+  $("dayTabs").innerHTML=["Пн","Вт","Ср","Чт","Пт","Сб","Вс"]
+    .map((d,i)=>`<button class="day-tab ${i===selectedDay?"active":""}"
+      onclick="selectDay(${i})">${d}</button>`).join("");
+
+  let meals=[...menus[selectedDay]];
+  if(selectedDiet==="gain"){
+    meals[0]+=", дополнительный тост с сыром";
+    meals[2]+=", бутерброд с индейкой";
+  }
+  if(selectedDiet==="light"){
+    meals[1]+=", дополнительные свежие овощи";
+    meals[3]+=", овощной салат";
+  }
+
+  $("mealMenu").innerHTML=meals.map((m,i)=>`
+    <div class="meal">
+      <strong>${["ЗАВТРАК","ОБЕД","ПЕРЕКУС","УЖИН"][i]}</strong>
+      <p>${m}</p>
+    </div>
+  `).join("");
+}
+
+const recipes=[
+  {
+    icon:"🥣",name:"Овсянка с бананом",
+    ingredients:"Овсяные хлопья 60 г, молоко 200 мл, банан 100 г.",
+    instructions:"Свари хлопья в молоке, нарежь банан и добавь в кашу.",
+    time:"10 минут"
+  },
+  {
+    icon:"🍗",name:"Курица с рисом",
+    ingredients:"Куриное филе 150 г, сухой рис 70 г, овощи 150 г.",
+    instructions:"Отвари рис, приготовь курицу до полной готовности, добавь овощи.",
+    time:"30 минут"
+  },
+  {
+    icon:"🐟",name:"Рыба с картофелем",
+    ingredients:"Рыбное филе 150 г, картофель 200 г, масло 5 г.",
+    instructions:"Запеки рыбу и картофель до полной готовности. Добавь зелень.",
+    time:"35 минут"
+  }
+];
+
+function renderRecipes(){
+  $("recipes").innerHTML=recipes.map((r,i)=>`
+    <article class="card recipe">
+      <div class="recipe-visual">${r.icon}</div>
+      <div class="recipe-body">
+        <span class="tag">${r.time}</span>
+        <h3 style="margin-top:12px">${r.name}</h3>
+        <p>${r.ingredients}</p>
+        <details>
+          <summary style="cursor:pointer;color:var(--green);
+            font-size:13px;font-weight:700">Как приготовить</summary>
+          <p>${r.instructions}</p>
+        </details>
+      </div>
+    </article>
+  `).join("");
+}
+
+$("bmiForm").addEventListener("submit",e=>{
+  e.preventDefault();
+  const f=Object.fromEntries(new FormData(e.target));
+  const bmi=Number(f.weight)/Math.pow(Number(f.height)/100,2);
+  const category=bmi<18.5?"Ниже стандартного диапазона":
+    bmi<25?"Стандартный диапазон":
+    bmi<30?"Выше стандартного диапазона":
+    "Высокое значение ИМТ";
+  $("bmiResult").innerHTML=`
+    <div class="muted">Твой результат</div>
+    <strong>${bmi.toFixed(1)}</strong><p>${category}</p>`;
+});
+
+let calculatedCalories=0;
+
+$("calorieForm").addEventListener("submit",e=>{
+  e.preventDefault();
+  const f=Object.fromEntries(new FormData(e.target));
+  const bmr=10*Number(f.weight)+6.25*Number(f.height)
+    -5*Number(f.age)+Number(f.sex);
+  calculatedCalories=Math.round(bmr*Number(f.activity));
+
+  $("calorieResult").innerHTML=`
+    <div class="muted">Поддержание текущего веса</div>
+    <strong>${calculatedCalories} ккал</strong>
+    <p class="muted">Основной обмен: ${Math.round(bmr)} ккал</p>
+    <button class="btn" onclick="useCalorieGoal()">Использовать как цель</button>`;
+});
+
+function useCalorieGoal(){
+  if(calculatedCalories<1200 || calculatedCalories>6000){
+    toast("Уточни индивидуальную потребность у специалиста");
+    return;
+  }
+  state.calorieGoal=calculatedCalories;
+  save();renderAll();
+  toast("Цель обновлена");
+}
+
+const habits=[
+  "Выполнить утреннюю разминку",
+  "Поесть регулярно и сбалансированно",
+  "Выйти на прогулку",
+  "Сделать перерыв от экрана",
+  "Следить за водным балансом",
+  "Подготовиться ко сну вовремя"
+];
+
+function renderHabits(){
+  const checked=state.habits[today()]||[];
+
+  $("habitList").innerHTML=habits.map((h,i)=>`
+    <div class="habit">
+      <input type="checkbox" id="habit-${i}"
+        ${checked.includes(i)?"checked":""}
+        onchange="toggleHabit(${i},this.checked)">
+      <label for="habit-${i}">${h}</label>
+    </div>
+  `).join("");
+
+  const progress=Math.round(checked.length/habits.length*100);
+  $("habitPercent").textContent=progress+"%";
+  $("habitRing").style.setProperty("--progress",progress+"%");
+}
+
+function toggleHabit(i,checked){
+  let list=state.habits[today()]||[];
+  list=checked?[...new Set([...list,i])]:list.filter(x=>x!==i);
+  state.habits[today()]=list;
+  save();renderHabits();
+}
+
+function renderSettings(){
+  const fields=$("settingsForm").elements;
+  for(const key of ["name","waterGoal","stepGoal","sleepGoal","calorieGoal"]){
+    fields[key].value=state[key];
+  }
+}
+
+$("settingsForm").addEventListener("submit",e=>{
+  e.preventDefault();
+  const f=Object.fromEntries(new FormData(e.target));
+  if(!f.name.trim())return;
+  state.name=f.name.trim();
+  for(const key of ["waterGoal","stepGoal","sleepGoal","calorieGoal"]){
+    state[key]=Number(f[key]);
+  }
+  save();renderAll();toast("Настройки сохранены");
+});
+
+function exportData(){
+  const blob=new Blob([JSON.stringify(state,null,2)],
+    {type:"application/json"});
+  const url=URL.createObjectURL(blob);
+  const a=document.createElement("a");
+  a.href=url;
+  a.download=`vitalis-${today()}.json`;
+  a.click();
+  setTimeout(()=>URL.revokeObjectURL(url),1000);
+}
+
+function resetData(){
+  if(!confirm("Удалить все измерения, питание и настройки?"))return;
+  state=structuredClone(defaults);
+  save();renderAll();
+  toast("Данные удалены");
+}
+
+function renderAll(){
+  document.body.classList.toggle("dark",state.theme==="dark");
+  $("greeting").textContent=`Привет, ${state.name}!`;
+  $("avatar").textContent=state.name.charAt(0).toUpperCase();
+  $("todayLabel").textContent=new Date().toLocaleDateString("ru-RU",{
+    weekday:"long",day:"numeric",month:"long",year:"numeric"
+  });
+
+  renderDashboard();
+  renderHealth();
+  renderNutrition();
+  renderMenu();
+  renderRecipes();
+  renderHabits();
+  renderSettings();
+}
+
+renderAll();
+</script>
+</body>
+</html>
