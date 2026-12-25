@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+{% block title %}Корзина — VITALIS{% endblock %}
+{% block content %}
+<div class="page-heading"><div class="eyebrow">CART</div><h1>Корзина</h1></div>
+<div class="card table-wrap"><table>
+  <thead><tr><th>Товар</th><th>Цена</th><th>Количество</th><th>Сумма</th><th></th></tr></thead>
+  <tbody id="cart"></tbody></table></div><br>
+<form class="card auth-grid" id="orderForm" hidden>
+  <h3>Оформление заказа</h3><div class="price" id="total"></div>
+  <div class="field"><label for="address">Адрес доставки</label><input id="address" name="address" minlength="5" maxlength="200" autocomplete="street-address" required></div>
+  <div class="field"><label for="phone">Телефон</label><input id="phone" name="phone" type="tel" placeholder="+7 700 000 00 00" autocomplete="tel" required></div>
+  <button class="btn" type="submit">Оформить заказ</button>
+  <p class="notice">Учебный магазин: оплата не принимается, заказ демонстрационный.</p>
+</form>
+{% endblock %}
+{% block scripts %}<script>
+function render(cart){
+  $("cart").innerHTML=cart.items.map(i=>`<tr>
+    <td><a href="/product/${i.product.id}" style="color:inherit">${esc(i.product.icon)} ${esc(i.product.name)}</a></td>
+    <td>${money(i.product.price)}</td>
+    <td><input class="qty" type="number" min="1" max="99" value="${i.quantity}" aria-label="Количество" onchange="setQuantity(${i.id},this.value)"></td>
+    <td>${money(i.product.price*i.quantity)}</td>
+    <td><button class="btn btn-danger" onclick="removeItem(${i.id})">Удалить</button></td></tr>`).join("")
+    ||'<tr><td colspan="5" class="empty">Корзина пуста</td></tr>';
+  $("total").textContent="Итого: "+money(cart.total);
+  $("orderForm").hidden=!cart.items.length;
+}
+const load=guard(async()=>render(await api("/api/cart")));
+async function setQuantity(id,value){
+  await guard(async()=>render(await api(`/api/cart/items/${id}`,"PATCH",{quantity:Number(value)})))();
+  load();
+}
+const removeItem=guard(async id=>render(await api(`/api/cart/items/${id}`,"DELETE")));
+$("orderForm").addEventListener("submit",guard(async e=>{
+  e.preventDefault();
+  await api("/api/orders","POST",Object.fromEntries(new FormData(e.target)));
+  location.href="/orders";
+}));
+if(requireLogin()) load();
+</script>{% endblock %}

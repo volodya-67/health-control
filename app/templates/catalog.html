@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+{% block title %}Каталог — VITALIS{% endblock %}
+{% block content %}
+<div class="page-heading"><div class="eyebrow">HEALTH STORE</div><h1>Товары для самоконтроля</h1>
+  <div class="muted">Найдено товаров: {{ result.total }}</div></div>
+<form class="card filters" method="get">
+  <div style="flex-basis:220px"><label for="q">Поиск по названию</label><input id="q" name="q" value="{{ filters.q }}" maxlength="100" placeholder="Например, тонометр"></div>
+  <div><label for="c">Категория</label><select id="c" name="category_id"><option value="">Все</option>
+    {% for c in categories %}<option value="{{ c.id }}"{{ ' selected' if filters.category_id == c.id|string }}>{{ c.name }}</option>{% endfor %}</select></div>
+  <div><label for="mi">Цена от, ₸</label><input id="mi" name="min_price" type="number" min="0" value="{{ filters.min_price }}"></div>
+  <div><label for="ma">Цена до, ₸</label><input id="ma" name="max_price" type="number" min="0" value="{{ filters.max_price }}"></div>
+  <div><label for="s">Сортировка</label><select id="s" name="sort">
+    {% for value, text in [("name", "По названию"), ("price_asc", "Сначала дешевле"), ("price_desc", "Сначала дороже")] %}<option value="{{ value }}"{{ ' selected' if filters.sort == value }}>{{ text }}</option>{% endfor %}</select></div>
+  <div class="row-actions"><button class="btn" type="submit">Найти</button><a class="btn btn-secondary" href="/catalog">Сбросить</a></div>
+</form><br>
+<div class="grid grid-3">
+  {% for p in result["items"] %}
+  <article class="card recipe product-card">
+    <div class="recipe-visual">{{ p.icon }}</div>
+    <div class="recipe-body"><div><span class="tag">{{ p.category.name }}</span></div>
+      <h3 style="margin-top:12px"><a class="title" href="/product/{{ p.id }}">{{ p.name }}</a></h3>
+      <p>{{ p.description }}</p><div class="price">{{ p.price|money }}</div>
+      <div class="row-actions"><a class="btn btn-secondary" href="/product/{{ p.id }}">Подробнее</a>
+      {% if p.stock %}<button class="btn" onclick="addToCart({{ p.id }})">В корзину</button>{% else %}<span class="muted">Нет в наличии</span>{% endif %}</div>
+    </div>
+  </article>
+  {% else %}<div class="card empty">По этим условиям ничего не найдено.</div>{% endfor %}
+</div>
+{% if result.pages > 1 %}<nav class="pager" aria-label="Страницы каталога">
+  {% for n in range(1, result.pages + 1) %}<a class="btn{{ ' btn-secondary' if n != result.page }}" href="/catalog?{{ query }}&amp;page={{ n }}"{% if n == result.page %} aria-current="page"{% endif %}>{{ n }}</a>{% endfor %}
+</nav>{% endif %}
+{% endblock %}

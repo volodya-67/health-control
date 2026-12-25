@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block title %}Мои заказы — VITALIS{% endblock %}
+{% block content %}
+<div class="page-heading"><div class="eyebrow">ORDERS</div><h1>История заказов</h1></div>
+<div class="grid" id="orders"></div>
+{% endblock %}
+{% block scripts %}<script>
+guard(async()=>{
+  if(!requireLogin())return;
+  $("orders").innerHTML=(await api("/api/orders")).map(o=>`<div class="card">
+    <span class="tag">${esc(o.status)}</span><h3 style="margin-top:12px">Заказ № ${o.id}</h3>
+    <div class="muted">${new Date(o.created_at+"Z").toLocaleString("ru-RU")} · ${esc(o.address)}</div>
+    <p>${o.items.map(i=>`${esc(i.product_name)} — ${i.quantity} × ${money(i.unit_price)}`).join("<br>")}</p>
+    <strong>Итого: ${money(o.total)}</strong></div>`).join("")||'<div class="card empty">Заказов пока нет</div>';
+})();
+</script>{% endblock %}

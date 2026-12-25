@@ -1,0 +1,468 @@
+{% extends "base.html" %}
+{% block content %}
+  <!-- ГЛАВНАЯ -->
+  <section id="dashboard" class="page active">
+    <div class="hero">
+      <div class="hero-content">
+        <div class="eyebrow">ТВОЁ ЗДОРОВЬЕ. ТВОЙ ПРОГРЕСС.</div>
+        <h1>Лучшая версия себя начинается сегодня.</h1>
+        <p>Отслеживай своё самочувствие, контролируй питание
+          и формируй здоровые привычки вместе с Vitalis.</p>
+        <button class="btn btn-lime" onclick="navigate('health')">
+          Добавить показатели →
+        </button>
+      </div>
+
+      <svg class="hero-art" viewBox="0 0 200 200" fill="none">
+        <circle cx="100" cy="100" r="87" stroke="#ffffff20"/>
+        <circle cx="100" cy="100" r="73" stroke="#c9f477" stroke-width="1" stroke-dasharray="4 8"/>
+        <circle cx="100" cy="100" r="58" fill="#ffffff09"/>
+        <path d="M100 139L56 96C30 66 77 39 100 70C123 39 170 66 144 96Z"
+          fill="#c9f477"/>
+        <path d="M42 97H76L86 78L100 116L113 88L123 97H158"
+          stroke="#174331" stroke-width="5"
+          stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+    </div>
+
+    <div class="section-title">
+      <div>
+        <h2>Обзор здоровья</h2>
+        <div class="muted">Последние сохранённые показатели</div>
+      </div>
+      <button class="btn btn-secondary" onclick="navigate('health')">
+        Подробнее →
+      </button>
+    </div>
+
+    <div class="grid grid-4" id="metrics"></div>
+
+    <div class="section-title">
+      <div><h2>Твоя активность</h2>
+      <div class="muted">Анализ данных и ежедневных привычек</div></div>
+    </div>
+
+    <div class="grid chart-grid">
+      <div class="card">
+        <h3>Динамика веса</h3>
+        <div class="muted">Последние 14 измерений</div>
+        <div class="chart" id="weightChart"></div>
+      </div>
+      <div class="card center">
+        <h3>Водный баланс</h3>
+        <div class="muted">Выпито сегодня</div>
+        <div class="ring" id="waterRing">
+          <div class="ring-inner">
+            <strong id="waterAmount">0</strong>
+            <span id="waterGoalLabel">из 2000 мл</span>
+          </div>
+        </div>
+        <div class="water-actions">
+          <button class="btn btn-secondary" onclick="addWater(150)">+150 мл</button>
+          <button class="btn btn-secondary" onclick="addWater(250)">+250 мл</button>
+          <button class="btn btn-secondary" onclick="addWater(500)">+500 мл</button>
+          <button class="btn btn-danger" onclick="addWater(-250)">−250</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="section-title">
+      <h2>Сегодняшние цели</h2>
+    </div>
+    <div class="grid grid-3" id="dailyGoals"></div>
+  </section>
+
+  <!-- ДНЕВНИК ЗДОРОВЬЯ -->
+  <section id="health" class="page">
+    <div class="page-heading">
+      <div class="eyebrow">HEALTH MONITORING</div>
+      <h1>Дневник здоровья</h1>
+      <div class="muted">Сохраняй измерения и отслеживай изменения.</div>
+    </div>
+
+    <div class="grid grid-2">
+      <div class="card">
+        <h3>Новая запись</h3>
+        <form id="healthForm" style="margin-top:20px">
+          <div class="form-grid">
+            <div class="span-2">
+              <label>Дата</label>
+              <input type="date" name="date" id="healthDate" required>
+            </div>
+            <div>
+              <label>Вес, кг</label>
+              <input name="weight" type="number"
+                min="20" max="400" step="0.1" placeholder="70">
+            </div>
+            <div>
+              <label>Рост, см</label>
+              <input name="height" type="number"
+                min="80" max="250" step="0.1" placeholder="175">
+            </div>
+            <div>
+              <label>Пульс, уд/мин</label>
+              <input name="pulse" type="number"
+                min="20" max="250" placeholder="72">
+            </div>
+            <div>
+              <label>Сон, часов</label>
+              <input name="sleep" type="number"
+                min="0" max="24" step="0.5" placeholder="8">
+            </div>
+            <div>
+              <label>Верхнее давление</label>
+              <input name="sys" type="number"
+                min="40" max="300" placeholder="120">
+            </div>
+            <div>
+              <label>Нижнее давление</label>
+              <input name="dia" type="number"
+                min="20" max="200" placeholder="80">
+            </div>
+            <div>
+              <label>Количество шагов</label>
+              <input name="steps" type="number"
+                min="0" max="200000" placeholder="8000">
+            </div>
+            <div>
+              <label>Самочувствие</label>
+              <select name="mood">
+                <option value="">Не указано</option>
+                <option>Отличное</option>
+                <option>Хорошее</option>
+                <option>Обычное</option>
+                <option>Плохое</option>
+              </select>
+            </div>
+          </div>
+          <button class="btn form-actions" type="submit">
+            Сохранить показатели
+          </button>
+        </form>
+      </div>
+      <div class="card">
+        <h3>Последние измерения</h3>
+        <div id="latestHealth"></div>
+      </div>
+    </div>
+
+    <div class="section-title"><h2>История измерений</h2></div>
+    <div class="card table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Дата</th><th>Вес</th><th>Пульс</th>
+            <th>Давление</th><th>Сон</th><th>Шаги</th><th></th>
+          </tr>
+        </thead>
+        <tbody id="healthHistory"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- ПИТАНИЕ -->
+  <section id="nutrition" class="page">
+    <div class="page-heading">
+      <div class="eyebrow">NUTRITION TRACKER</div>
+      <h1>Моё питание</h1>
+      <div class="muted">Дневник калорий и пищевой ценности.</div>
+    </div>
+
+    <div class="grid grid-2">
+      <div class="card">
+        <h3>Калории за сегодня</h3>
+        <div class="ring" id="calorieRing">
+          <div class="ring-inner">
+            <strong id="caloriesTotal">0</strong>
+            <span id="calorieGoalLabel">ккал</span>
+          </div>
+        </div>
+        <div id="macros"></div>
+      </div>
+
+      <div class="card">
+        <h3>Добавить продукт</h3>
+        <form id="foodForm" style="margin-top:20px">
+          <div class="field">
+            <label>Название блюда или продукта</label>
+            <input name="name" maxlength="100"
+              placeholder="Например, овсяная каша" required>
+          </div>
+          <div class="field">
+            <label>Приём пищи</label>
+            <select name="meal">
+              <option>Завтрак</option><option>Обед</option>
+              <option>Ужин</option><option>Перекус</option>
+            </select>
+          </div>
+          <div class="form-grid">
+            <div>
+              <label>Калории, ккал</label>
+              <input name="calories" type="number"
+                min="0" max="10000" required>
+            </div>
+            <div>
+              <label>Белки, г</label>
+              <input name="protein" type="number"
+                min="0" max="1000" step=".1" value="0">
+            </div>
+            <div>
+              <label>Жиры, г</label>
+              <input name="fat" type="number"
+                min="0" max="1000" step=".1" value="0">
+            </div>
+            <div>
+              <label>Углеводы, г</label>
+              <input name="carbs" type="number"
+                min="0" max="1000" step=".1" value="0">
+            </div>
+          </div>
+          <button class="btn form-actions" type="submit">
+            Добавить в дневник
+          </button>
+        </form>
+      </div>
+    </div>
+
+    <div class="section-title"><h2>Дневник питания за сегодня</h2></div>
+    <div class="card table-wrap">
+      <table>
+        <thead>
+          <tr><th>Продукт</th><th>Приём пищи</th>
+          <th>Ккал</th><th>Белки</th><th>Жиры</th>
+          <th>Углеводы</th><th></th></tr>
+        </thead>
+        <tbody id="foodHistory"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- ДИЕТЫ -->
+  <section id="diets" class="page">
+    <div class="page-heading">
+      <div class="eyebrow">SMART MEAL PLANNING</div>
+      <h1>Диеты и рецепты</h1>
+      <div class="muted">Разнообразное питание для разных целей.</div>
+    </div>
+
+    <div class="grid grid-3">
+      <div class="card recipe">
+        <div class="recipe-visual">🥗</div>
+        <div class="recipe-body">
+          <span class="tag">БАЛАНС</span>
+          <h3 style="margin-top:12px">Сбалансированный рацион</h3>
+          <p>Разнообразные крупы, овощи, фрукты,
+            рыба, мясо и источники полезных жиров.</p>
+          <button class="btn btn-secondary"
+            onclick="selectDiet('balance')">Посмотреть меню →</button>
+        </div>
+      </div>
+
+      <div class="card recipe">
+        <div class="recipe-visual" style="background:#f1dfc4">🍚</div>
+        <div class="recipe-body">
+          <span class="tag">НАБОР МАССЫ</span>
+          <h3 style="margin-top:12px">Питательный рацион</h3>
+          <p>Сытные блюда, регулярное питание,
+            достаточное количество белков и энергии.</p>
+          <button class="btn btn-secondary"
+            onclick="selectDiet('gain')">Посмотреть меню →</button>
+        </div>
+      </div>
+
+      <div class="card recipe">
+        <div class="recipe-visual" style="background:#d5e8d6">🥑</div>
+        <div class="recipe-body">
+          <span class="tag">КОНТРОЛЬ ВЕСА</span>
+          <h3 style="margin-top:12px">Лёгкий рацион</h3>
+          <p>Овощи, клетчатка и сбалансированные блюда
+            без голодания и жёстких ограничений.</p>
+          <button class="btn btn-secondary"
+            onclick="selectDiet('light')">Посмотреть меню →</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="section-title">
+      <div><h2 id="dietTitle">Сбалансированное меню</h2>
+      <div class="muted">Пример рациона на неделю</div></div>
+    </div>
+
+    <div class="card" id="menuCard">
+      <div class="day-tabs" id="dayTabs"></div>
+      <div class="grid grid-2" id="mealMenu"></div>
+    </div>
+
+    <div class="section-title"><h2>Популярные рецепты</h2></div>
+    <div class="grid grid-3" id="recipes"></div>
+
+    <p class="notice">
+      Меню носит ознакомительный характер. Размер порций
+      зависит от индивидуальных потребностей. При заболеваниях,
+      аллергиях и назначенной лечебной диете согласуй питание с врачом.
+    </p>
+  </section>
+
+  <!-- КАЛЬКУЛЯТОРЫ -->
+  <section id="calculator" class="page">
+    <div class="page-heading">
+      <div class="eyebrow">HEALTH CALCULATORS</div>
+      <h1>Калькуляторы здоровья</h1>
+      <div class="muted">Расчёт ориентировочных показателей для взрослых.</div>
+    </div>
+
+    <div class="grid grid-2">
+      <div class="card">
+        <h3>Индекс массы тела</h3>
+        <form id="bmiForm" style="margin-top:20px">
+          <div class="field">
+            <label>Вес, кг</label>
+            <input name="weight" type="number"
+              min="20" max="400" step=".1" required>
+          </div>
+          <div class="field">
+            <label>Рост, см</label>
+            <input name="height" type="number"
+              min="80" max="250" step=".1" required>
+          </div>
+          <button class="btn" type="submit">Рассчитать ИМТ</button>
+        </form>
+        <div class="result" id="bmiResult">
+          <div class="muted">Твой результат</div>
+          <strong>—</strong>
+        </div>
+        <p class="notice">ИМТ не является диагнозом и не учитывает
+          индивидуальный состав тела. Стандартные категории
+          предназначены для взрослых.</p>
+      </div>
+
+      <div class="card">
+        <h3>Суточная потребность в калориях</h3>
+        <form id="calorieForm" style="margin-top:20px">
+          <div class="form-grid">
+            <div>
+              <label>Возраст</label>
+              <input name="age" type="number"
+                min="18" max="100" required>
+            </div>
+            <div>
+              <label>Пол для расчёта</label>
+              <select name="sex">
+                <option value="5">Мужской</option>
+                <option value="-161">Женский</option>
+              </select>
+            </div>
+            <div>
+              <label>Вес, кг</label>
+              <input name="weight" type="number"
+                min="20" max="400" step=".1" required>
+            </div>
+            <div>
+              <label>Рост, см</label>
+              <input name="height" type="number"
+                min="80" max="250" step=".1" required>
+            </div>
+            <div class="span-2">
+              <label>Физическая активность</label>
+              <select name="activity">
+                <option value="1.2">Минимальная</option>
+                <option value="1.375">Лёгкая</option>
+                <option value="1.55">Средняя</option>
+                <option value="1.725">Высокая</option>
+                <option value="1.9">Очень высокая</option>
+              </select>
+            </div>
+          </div>
+          <button class="btn form-actions" type="submit">
+            Рассчитать калории
+          </button>
+        </form>
+        <div class="result" id="calorieResult">
+          <div class="muted">Ориентировочная потребность</div>
+          <strong>—</strong>
+        </div>
+        <p class="notice">Используется формула Миффлина — Сан Жеора.
+          Результат приблизительный, не лечебное назначение.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ПРИВЫЧКИ -->
+  <section id="habits" class="page">
+    <div class="page-heading">
+      <div class="eyebrow">DAILY WELLNESS</div>
+      <h1>Мои полезные привычки</h1>
+      <div class="muted">Небольшие ежедневные достижения.</div>
+    </div>
+    <div class="grid grid-2">
+      <div class="card">
+        <h3>Чек-лист на сегодня</h3>
+        <div id="habitList"></div>
+      </div>
+      <div class="card center">
+        <h3>Прогресс за день</h3>
+        <div class="ring" id="habitRing">
+          <div class="ring-inner">
+            <strong id="habitPercent">0%</strong>
+            <span>Выполнено</span>
+          </div>
+        </div>
+        <div class="muted">Отмечай выполненные привычки.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- НАСТРОЙКИ -->
+  <section id="settings" class="page">
+    <div class="page-heading">
+      <div class="eyebrow">PERSONAL SETTINGS</div>
+      <h1>Настройки</h1>
+      <div class="muted">Персонализируй свой Vitalis.</div>
+    </div>
+    <div class="grid grid-2">
+      <div class="card">
+        <h3>Личный профиль и цели</h3>
+        <form id="settingsForm" style="margin-top:20px">
+          <div class="field">
+            <label>Имя</label>
+            <input name="name" maxlength="40" required>
+          </div>
+          <div class="field">
+            <label>Цель по воде, мл</label>
+            <input name="waterGoal" type="number"
+              min="200" max="6000" required>
+          </div>
+          <div class="field">
+            <label>Цель по шагам</label>
+            <input name="stepGoal" type="number"
+              min="100" max="50000" required>
+          </div>
+          <div class="field">
+            <label>Цель по сну, часов</label>
+            <input name="sleepGoal" type="number"
+              min="5" max="12" step=".5" required>
+          </div>
+          <div class="field">
+            <label>Ориентир калорий для взрослого</label>
+            <input name="calorieGoal" type="number"
+              min="1200" max="6000" required>
+          </div>
+          <button class="btn" type="submit">Сохранить настройки</button>
+        </form>
+      </div>
+
+      <div class="card">
+        <h3>Управление данными</h3>
+        <p class="notice">
+          Данные хранятся в базе приложения и доступны
+          только после входа в твой аккаунт. Удаление дневника
+          не затрагивает профиль и историю заказов.
+        </p>
+        <button class="btn" onclick="exportData()">Скачать мои данные</button>
+        <br><br>
+        <button class="btn btn-danger" onclick="resetData()">Удалить все данные</button>
+      </div>
+    </div>
+  </section>
+{% endblock %}
+{% block scripts %}<script src="/static/app.js"></script>{% endblock %}

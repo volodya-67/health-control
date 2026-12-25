@@ -1,0 +1,86 @@
+{% extends "base.html" %}
+{% block title %}Администрирование — VITALIS{% endblock %}
+{% block content %}
+<div class="page-heading"><div class="eyebrow">ADMIN</div><h1>Управление магазином</h1></div>
+<div class="card empty" id="denied" hidden>Раздел доступен только администратору.</div>
+<div id="panel" hidden>
+  <div class="grid grid-2">
+    <form class="card" id="productForm"><h3 id="formTitle">Новый товар</h3><br><input type="hidden" name="id">
+      <div class="form-grid">
+        <div class="span-2"><label>Название<input name="name" minlength="2" maxlength="120" required></label></div>
+        <div><label>Категория<select name="category_id" required></select></label></div>
+        <div><label>Значок<input name="icon" maxlength="8" value="📦" required></label></div>
+        <div><label>Цена, ₸<input name="price" type="number" min="1" max="10000000" required></label></div>
+        <div><label>Остаток, шт.<input name="stock" type="number" min="0" max="100000" value="0" required></label></div>
+        <div class="span-2"><label>Описание<textarea name="description" maxlength="2000" rows="3"></textarea></label></div>
+      </div>
+      <div class="row-actions form-actions"><button class="btn" type="submit">Сохранить</button><button class="btn btn-secondary" type="button" onclick="resetForm()">Очистить</button></div>
+    </form>
+    <div class="card"><h3>Категории</h3><br>
+      <form id="categoryForm" class="filters"><div><input name="name" minlength="2" maxlength="60" placeholder="Новая категория" aria-label="Новая категория" required></div><button class="btn" type="submit">Добавить</button></form>
+      <table><tbody id="categories"></tbody></table></div>
+  </div>
+  <div class="section-title"><h2>Товары</h2></div>
+  <div class="card table-wrap"><table><thead><tr><th>Товар</th><th>Категория</th><th>Цена</th><th>Остаток</th><th></th></tr></thead><tbody id="products"></tbody></table></div>
+  <div class="section-title"><h2>Заказы</h2></div>
+  <div class="card table-wrap"><table><thead><tr><th>№</th><th>Состав</th><th>Доставка</th><th>Сумма</th><th>Статус</th></tr></thead><tbody id="orders"></tbody></table></div>
+</div>
+{% endblock %}
+{% block scripts %}<script>
+const form=$("productForm"),STATUSES=["новый","в обработке","доставлен","отменён"];
+let products=[],categories=[];
+async function allProducts(){
+  let list=[],page=1,data;
+  do{ data=await api(`/api/products?page_size=50&page=${page++}`); list=list.concat(data.items); }while(page<=data.pages);
+  return list;
+}
+const load=guard(async()=>{
+  let orders;
+  [categories,products,orders]=await Promise.all([api("/api/categories"),allProducts(),api("/api/admin/orders")]);
+  const selected=form.category_id.value;
+  form.category_id.innerHTML=categories.map(c=>`<option value="${c.id}">${esc(c.name)}</option>`).join("");
+  if(selected) form.category_id.value=selected;
+  $("categories").innerHTML=categories.map(c=>`<tr><td>${esc(c.name)}</td><td><div class="row-actions">
+    <button class="btn btn-secondary" onclick="renameCategory(${c.id})">Изменить</button>
+    <button class="btn btn-danger" onclick="removeCategory(${c.id})">Удалить</button></div></td></tr>`).join("");
+  $("products").innerHTML=products.map(p=>`<tr><td>${esc(p.icon)} ${esc(p.name)}</td><td>${esc(p.category.name)}</td><td>${money(p.price)}</td><td>${p.stock}</td>
+    <td><div class="row-actions"><button class="btn btn-secondary" onclick="edit(${p.id})">Изменить</button><button class="btn btn-danger" onclick="removeProduct(${p.id})">Удалить</button></div></td></tr>`).join("");
+  $("orders").innerHTML=orders.map(o=>`<tr><td>${o.id}</td><td>${o.items.map(i=>`${esc(i.product_name)} × ${i.quantity}`).join("<br>")}</td>
+    <td>${esc(o.address)}<br>${esc(o.phone)}</td><td>${money(o.total)}</td>
+    <td><select aria-label="Статус заказа" onchange="setStatus(${o.id},this.value)">${STATUSES.map(s=>`<option${s===o.status?" selected":""}>${s}</option>`).join("")}</select></td></tr>`).join("")
+    ||'<tr><td colspan="5" class="empty">Заказов пока нет</td></tr>';
+});
+function resetForm(){ form.reset();form.elements.id.value="";$("formTitle").textContent="Новый товар"; }
+function edit(id){
+  const p=products.find(x=>x.id===id);
+  for(const key of ["id","name","icon","price","stock","description"]) form.elements[key].value=p[key];
+  form.category_id.value=p.category.id;
+  $("formTitle").textContent="Изменение товара";
+  form.scrollIntoView({behavior:"smooth"});
+}
+form.addEventListener("submit",guard(async e=>{
+  e.preventDefault();
+  const {id,...data}=Object.fromEntries(new FormData(form));
+  for(const key of ["category_id","price","stock"]) data[key]=Number(data[key]);
+  await api("/api/admin/products"+(id?"/"+id:""),id?"PATCH":"POST",data);
+  resetForm();await load();toast("Товар сохранён");
+}));
+$("categoryForm").addEventListener("submit",guard(async e=>{
+  e.preventDefault();
+  await api("/api/admin/categories","POST",Object.fromEntries(new FormData($("categoryForm"))));
+  $("categoryForm").reset();await load();
+}));
+const renameCategory=guard(async id=>{
+  const name=prompt("Название категории",categories.find(c=>c.id===id).name);
+  if(name){ await api("/api/admin/categories/"+id,"PATCH",{name});await load(); }
+});
+const removeCategory=guard(async id=>{ if(confirm("Удалить категорию?")){ await api("/api/admin/categories/"+id,"DELETE");await load(); } });
+const removeProduct=guard(async id=>{ if(confirm("Удалить товар из каталога?")){ await api("/api/admin/products/"+id,"DELETE");await load(); } });
+const setStatus=guard(async(id,status)=>{ await api("/api/admin/orders/"+id,"PATCH",{status});toast("Статус изменён"); });
+(async()=>{
+  if(!requireLogin())return;
+  const user=await userReady,isAdmin=user?.role==="admin";
+  $("panel").hidden=!isAdmin;$("denied").hidden=isAdmin;
+  if(isAdmin) load();
+})();
+</script>{% endblock %}

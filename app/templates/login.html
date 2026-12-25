@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+{% block title %}Вход — VITALIS{% endblock %}
+{% block content %}
+<div class="page-heading"><div class="eyebrow">ACCOUNT</div><h1>Вход и регистрация</h1>
+  <div class="muted">Дневник, корзина и заказы доступны после входа.</div></div>
+<div class="grid grid-2 auth-grid">
+  <form class="card" id="loginForm">
+    <h3>Войти</h3><br>
+    <div class="field"><label for="le">Адрес электронной почты</label><input id="le" name="email" type="email" autocomplete="username" required></div>
+    <div class="field"><label for="lp">Пароль</label><input id="lp" name="password" type="password" autocomplete="current-password" required></div>
+    <button class="btn" type="submit">Войти</button><div class="form-error" role="alert"></div>
+  </form>
+  <form class="card" id="registerForm">
+    <h3>Создать аккаунт</h3><br>
+    <div class="field"><label for="rn">Имя</label><input id="rn" name="name" maxlength="40" autocomplete="name" required></div>
+    <div class="field"><label for="re">Адрес электронной почты</label><input id="re" name="email" type="email" autocomplete="username" required></div>
+    <div class="field"><label for="rp">Пароль, не короче 8 символов</label><input id="rp" name="password" type="password" minlength="8" maxlength="72" autocomplete="new-password" required></div>
+    <button class="btn" type="submit">Зарегистрироваться</button><div class="form-error" role="alert"></div>
+  </form>
+</div>
+{% endblock %}
+{% block scripts %}<script>
+async function signIn(email,password){
+  const data=await api("/api/auth/token","POST",new URLSearchParams({username:email,password}));
+  localStorage.setItem(TOKEN,data.access_token);
+  // Переход только на страницы этого сайта.
+  const next=new URL(new URLSearchParams(location.search).get("next")||"/",location.origin);
+  location.href=next.origin===location.origin?next.pathname+next.hash:"/";
+}
+function handle(id,action){
+  $(id).addEventListener("submit",async e=>{
+    e.preventDefault();
+    const box=e.target.querySelector(".form-error");box.textContent="";
+    try{ await action(Object.fromEntries(new FormData(e.target))); }
+    catch(error){ box.textContent=error.message; }
+  });
+}
+handle("loginForm",f=>signIn(f.email,f.password));
+handle("registerForm",async f=>{ await api("/api/auth/register","POST",f); await signIn(f.email,f.password); });
+</script>{% endblock %}

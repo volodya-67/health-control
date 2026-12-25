@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block title %}{{ product.name }} — VITALIS{% endblock %}
+{% block content %}
+<p><a class="btn btn-secondary" href="/catalog">← В каталог</a></p>
+<div class="grid grid-2">
+  <div class="card recipe"><div class="recipe-visual" style="height:320px;font-size:110px">{{ product.icon }}</div></div>
+  <div class="card"><span class="tag">{{ product.category.name }}</span>
+    <h1>{{ product.name }}</h1><p>{{ product.description }}</p>
+    <div class="price">{{ product.price|money }}</div>
+    {% if product.stock %}<p class="muted">В наличии: {{ product.stock }} шт.</p>
+    <div class="row-actions"><input class="qty" id="qty" type="number" min="1" max="{{ [product.stock, 99]|min }}" value="1" aria-label="Количество">
+      <button class="btn" onclick="addToCart({{ product.id }}, $('qty').value)">Добавить в корзину</button></div>
+    {% else %}<p class="muted">Нет в наличии</p>{% endif %}
+  </div>
+</div>
+{% endblock %}

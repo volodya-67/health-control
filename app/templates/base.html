@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>{% block title %}VITALIS — Health &amp; Wellness{% endblock %}</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+{% macro link(href, icon, text, key, page="") -%}
+<a class="nav-btn{{ ' active' if active == key }}" href="{{ href }}"{% if page %} data-page="{{ page }}"{% endif %}><span class="nav-icon">{{ icon }}</span>{{ text }}</a>
+{%- endmacro %}
+<aside class="sidebar" id="sidebar">
+  <div class="logo">
+    <div class="logo-icon">✳</div>
+    <div>VITALIS<div class="logo-sub">HEALTH &amp; WELLNESS</div></div>
+  </div>
+  <div class="nav-label">РАБОЧЕЕ ПРОСТРАНСТВО</div>
+  {{ link("/#dashboard", "▦", "Главная", "dashboard", "dashboard") }}
+  {{ link("/#health", "♡", "Дневник здоровья", "health", "health") }}
+  {{ link("/#nutrition", "◉", "Моё питание", "nutrition", "nutrition") }}
+  {{ link("/#diets", "▤", "Диеты и рецепты", "diets", "diets") }}
+  {{ link("/#calculator", "⊞", "Калькуляторы", "calculator", "calculator") }}
+  {{ link("/#habits", "☑", "Мои привычки", "habits", "habits") }}
+  <div class="nav-label">МАГАЗИН</div>
+  {{ link("/catalog", "◫", "Каталог", "catalog") }}
+  {{ link("/cart", "⊡", "Корзина", "cart") }}
+  {{ link("/orders", "☰", "Мои заказы", "orders") }}
+  <div class="nav-label">АККАУНТ</div>
+  {{ link("/#settings", "⚙", "Настройки", "settings", "settings") }}
+  <a class="nav-btn{{ ' active' if active == 'admin' }}" id="adminLink" href="/admin" hidden><span class="nav-icon">⛭</span>Администрирование</a>
+  <a class="nav-btn{{ ' active' if active == 'login' }}" id="loginLink" href="/login" hidden><span class="nav-icon">→</span>Войти</a>
+  <button class="nav-btn" id="logoutLink" onclick="logout()" hidden><span class="nav-icon">←</span>Выйти</button>
+</aside>
+<main class="main">
+  <header class="topbar">
+    <div style="display:flex;gap:12px;align-items:center">
+      <button class="icon-btn mobile-menu" aria-label="Меню" onclick="document.getElementById('sidebar').classList.toggle('open')">☰</button>
+      <div><h2 id="greeting">Добро пожаловать!</h2><div class="muted" id="todayLabel"></div></div>
+    </div>
+    <div class="actions">
+      <button class="icon-btn" onclick="toggleTheme()" aria-label="Сменить тему">◐</button>
+      <div class="avatar" id="avatar">V</div>
+    </div>
+  </header>
+  {% block content %}{% endblock %}
+  <footer>
+    VITALIS © 2026 · Health &amp; Wellness Platform<br>
+    Информационный инструмент самоконтроля. Не заменяет профессиональную медицинскую помощь.
+  </footer>
+</main>
+<script src="/static/common.js"></script>
+{% block scripts %}{% endblock %}
+</body>
+</html>
