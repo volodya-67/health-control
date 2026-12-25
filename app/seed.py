@@ -1,10 +1,7 @@
 """Начальные данные: каталог и администратор. Повторный запуск ничего не дублирует."""
-import os
-import secrets
-
 from sqlalchemy import select
 
-from .config import ADMIN_CREDENTIALS_FILE, ADMIN_EMAIL
+from .config import ADMIN_EMAIL, ADMIN_PASSWORD
 from .models import Category, Product, Profile, User
 from .security import hash_password
 
@@ -40,11 +37,6 @@ def seed(db) -> None:
             db.add(Category(name=name, products=[
                 Product(name=n, icon=i, price=p, stock=s, description=d) for n, i, p, s, d in products]))
     if db.scalar(select(User.id).where(User.role == "admin").limit(1)) is None:
-        password = os.getenv("VITALIS_ADMIN_PASSWORD")
-        if not password:
-            # Пароль случайный и хранится только на этом компьютере (файл в .gitignore).
-            password = secrets.token_urlsafe(9)
-            ADMIN_CREDENTIALS_FILE.write_text(f"Адрес: {ADMIN_EMAIL}\nПароль: {password}\n", encoding="utf-8")
-        db.add(User(email=ADMIN_EMAIL, password_hash=hash_password(password), role="admin",
+        db.add(User(email=ADMIN_EMAIL, password_hash=hash_password(ADMIN_PASSWORD), role="admin",
                     profile=Profile(name="Администратор")))
     db.commit()

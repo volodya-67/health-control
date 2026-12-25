@@ -8,7 +8,8 @@ DATABASE_URL = os.getenv("VITALIS_DATABASE_URL", f"sqlite:///{(BASE_DIR / 'vital
 ALGORITHM = "HS256"
 ACCESS_TOKEN_MINUTES = 60 * 12
 ADMIN_EMAIL = os.getenv("VITALIS_ADMIN_EMAIL", "admin@vitalis.kz")
-ADMIN_CREDENTIALS_FILE = BASE_DIR / "admin_credentials.txt"
+# Демонстрационный пароль для защиты курсовой. Перед публикацией сайта его нужно сменить.
+ADMIN_PASSWORD = os.getenv("VITALIS_ADMIN_PASSWORD", "Admin12345")
 
 
 def _secret_key() -> str:
